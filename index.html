@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecuador Adventure Guide</title>
+<meta name="description" content="Ecuador Adventure Guide by Bizzle: 12 adventure activities across the Andes, coast, Amazon and Galápagos, with how-to notes, prices, safety tips and verified operator contacts.">
+<style>
+:root{
+  --forest:#0f2e22; --forest-2:#17402f; --pine:#1f5a40; --leaf:#2f7d55;
+  --orange:#e8742c; --orange-2:#f59a4b; --sun:#ffc27a;
+  --earth:#7a4b2a; --sand:#f6efe4; --cream:#fbf7f0; --card:#ffffff;
+  --ink:#1d241f; --muted:#56615a; --line:#e6dccb;
+  --radius:18px; --shadow:0 10px 30px rgba(15,46,34,.10);
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--pine)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.wrap{width:min(1180px,92%);margin:0 auto}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;border-radius:8px;z-index:10}
+.skip:focus{left:8px}
+
+/* Header */
+.top{position:sticky;top:0;z-index:20;background:rgba(15,46,34,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.2px}
+.brand svg{width:30px;height:30px}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{color:#f3e9da;text-decoration:none;font-size:.95rem;padding:8px 10px;border-radius:10px}
+.nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+
+/* Hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:
+  radial-gradient(900px 420px at 85% 10%, rgba(245,154,75,.45), transparent 60%),
+  radial-gradient(700px 380px at 10% 90%, rgba(47,125,85,.55), transparent 60%),
+  linear-gradient(160deg,#0c261c 0%,#143a2a 55%,#1d4a33 100%)}
+.hero .wrap{position:relative;padding:84px 0 120px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px;font-size:.85rem;letter-spacing:.4px}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4.2rem);line-height:1.05;margin:18px 0 14px;letter-spacing:-1px}
+.hero h1 span{color:var(--sun)}
+.hero p.lead{font-size:clamp(1.05rem,1.6vw,1.25rem);color:#f1e6d6;max-width:60ch;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px 18px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:1rem}
+.btn-primary{background:linear-gradient(135deg,var(--orange),#d85f1c);color:#fff;box-shadow:0 8px 20px rgba(232,116,44,.35)}
+.btn-primary:hover{filter:brightness(1.05)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.3)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.hero-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:22px;backdrop-filter:blur(6px)}
+.hero-card h2{margin:0 0 12px;font-size:1.05rem;color:var(--sun);letter-spacing:.3px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:rgba(0,0,0,.18);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:1.7rem;line-height:1.1}
+.stat span{font-size:.88rem;color:#f1e6d6}
+.mountains{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:90px;display:block}
+
+/* Sections */
+section{padding:72px 0}
+.sec-head{max-width:760px;margin-bottom:28px}
+.kicker{color:var(--orange);font-weight:800;text-transform:uppercase;letter-spacing:1.6px;font-size:.8rem;margin:0 0 8px}
+h2.title{font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.15;margin:0 0 10px;color:var(--forest);letter-spacing:-.5px}
+.sec-head p{color:var(--muted);margin:0;font-size:1.05rem}
+
+/* Hubs */
+.hubs{background:var(--sand)}
+.hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.hub{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;flex-direction:column}
+.hub .art{height:150px;position:relative}
+.hub .art svg{position:absolute;inset:0;width:100%;height:100%}
+.hub .body{padding:20px 22px 22px}
+.hub h3{margin:0 0 4px;font-size:1.35rem;color:var(--forest)}
+.hub .tag{color:var(--earth);font-weight:700;font-size:.9rem;margin:0 0 10px}
+.hub p{margin:0 0 12px;color:#3b453f}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chips li{background:#eef4ee;color:var(--pine);border:1px solid #d7e6da;border-radius:999px;padding:3px 10px;font-size:.82rem;font-weight:600}
+
+/* Filters */
+.tools{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);position:sticky;top:70px;z-index:10}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted)}
+.search input{width:100%;font:inherit;font-size:1.05rem;padding:13px 14px 13px 44px;border-radius:12px;border:1.5px solid #d9cdb9;background:var(--cream);color:var(--ink)}
+.search input:focus{border-color:var(--leaf);background:#fff;outline:none;box-shadow:0 0 0 4px rgba(47,125,85,.15)}
+.frow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.flabel{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--earth);min-width:72px}
+.pill{font:inherit;font-size:.93rem;font-weight:600;border:1.5px solid #d9cdb9;background:#fff;color:var(--forest);border-radius:999px;padding:7px 14px;cursor:pointer;transition:background .15s,border-color .15s}
+.pill:hover{border-color:var(--leaf)}
+.pill[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.pill.region[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 2px 16px;flex-wrap:wrap}
+#count{font-weight:700;color:var(--forest)}
+.linkbtn{background:none;border:none;color:var(--orange);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;padding:4px}
+
+/* Activity cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.card.open{grid-column:1/-1}
+.card .thumb{height:120px;position:relative;display:flex;align-items:flex-end;padding:12px 14px;color:#fff}
+.card .thumb .num{position:absolute;top:12px;right:14px;font-weight:800;opacity:.75;font-size:.9rem}
+.card .thumb .ico{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center;border:1px solid rgba(255,255,255,.25)}
+.card .thumb .ico svg{width:28px;height:28px}
+.t-air{background:linear-gradient(135deg,#1d4e6b,#2f7d8f 60%,#f59a4b)}
+.t-extreme{background:linear-gradient(135deg,#3a2416,#7a4b2a 55%,#e8742c)}
+.t-water{background:linear-gradient(135deg,#0f3b3a,#1f6f6a 60%,#5fb3a1)}
+.t-nature{background:linear-gradient(135deg,#0f2e22,#1f5a40 60%,#6aa86f)}
+.card .body{padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{margin:0;font-size:1.22rem;color:var(--forest);line-height:1.25}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:.76rem;font-weight:700;border-radius:999px;padding:3px 9px;letter-spacing:.2px}
+.badge.cat{background:#fff1e4;color:#a3470f;border:1px solid #f6d3b6}
+.badge.reg{background:#e9f2ec;color:#1f5a40;border:1px solid #cfe3d5}
+.card .sum{margin:0;color:#3b453f}
+.card .price{margin:0;font-size:.92rem;color:var(--earth);font-weight:700}
+.card .more{margin-top:auto;align-self:flex-start;background:var(--forest);color:#fff;border:none;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
+.card .more:hover{background:var(--pine)}
+.details{display:none;border-top:1px dashed var(--line);padding:20px 18px 22px;background:linear-gradient(#fff,#fdfaf5)}
+.card.open .details{display:block}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
+.dblock h4{margin:0 0 6px;font-size:.82rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--orange)}
+.dblock p,.dblock ul{margin:0;color:#2f3833}
+.dblock ul{padding-left:18px}
+.dblock li{margin:3px 0}
+.dblock.full{grid-column:1/-1}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.op{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.op b{display:block;color:var(--forest);margin-bottom:2px}
+.op .where{font-size:.88rem;color:var(--muted);margin:0 0 8px}
+.op .links{display:flex;flex-wrap:wrap;gap:6px}
+.op .links a{font-size:.86rem;font-weight:600;text-decoration:none;border-radius:8px;padding:5px 9px;background:#eef4ee;color:var(--pine);border:1px solid #d7e6da;word-break:break-word}
+.op .links a:hover{background:#e1eee4}
+.op .links a.wa{background:#e7f7ec;color:#146c36;border-color:#c4e8cf}
+.note{font-size:.88rem;color:var(--muted);margin:10px 0 0}
+.empty{display:none;text-align:center;background:#fff;border:1px dashed #d9cdb9;border-radius:var(--radius);padding:44px 20px}
+.empty.show{display:block}
+.empty h3{margin:0 0 6px;color:var(--forest)}
+.empty p{margin:0 0 16px;color:var(--muted)}
+
+/* YouTube */
+.yt{background:linear-gradient(180deg,#12291f,#0f2e22);color:#f4ecdf}
+.yt h2.title{color:#fff}
+.yt .sec-head p{color:#d9cdbb}
+.yt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.yt-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:20px}
+.yt-card .ep{display:inline-block;background:var(--orange);color:#fff;font-weight:800;font-size:.78rem;border-radius:8px;padding:3px 8px;margin-bottom:10px}
+.yt-card h3{margin:0 0 8px;font-size:1.15rem;color:var(--sun)}
+.yt-card p{margin:0 0 10px;color:#efe5d6}
+.yt-card ul{margin:0;padding-left:18px;color:#e4d8c6;font-size:.95rem}
+.yt-card li{margin:3px 0}
+.yt-card b{color:#fff}
+
+/* Safety */
+.safe-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.safe{background:#fff;border:1px solid var(--line);border-left:5px solid var(--leaf);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.safe h3{margin:0 0 8px;color:var(--forest);font-size:1.12rem}
+.safe ul{margin:0;padding-left:18px;color:#33403a}
+.safe li{margin:4px 0}
+.disclaimer{margin-top:26px;background:#fff4e8;border:1px solid #f3cfae;border-left:6px solid var(--orange);border-radius:14px;padding:18px 20px;color:#4a3322}
+.disclaimer b{color:#8a3d0c}
+
+/* Footer */
+footer{background:#0b2219;color:#d9cdbb;padding:40px 0 30px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot-brand{display:flex;align-items:center;gap:12px}
+.foot-brand svg{width:42px;height:42px}
+.foot-brand b{color:#fff;display:block}
+.foot-brand small{color:#b9ad9b}
+footer p{margin:0;font-size:.9rem;max-width:520px}
+
+@media (max-width:980px){
+  .grid,.yt-grid{grid-template-columns:repeat(2,1fr)}
+  .hero .wrap{grid-template-columns:1fr;padding:64px 0 110px}
+  .hub-grid{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  .nav{display:none}
+  .grid,.yt-grid,.safe-grid{grid-template-columns:1fr}
+  .dgrid{grid-template-columns:1fr}
+  .tools{position:static}
+  section{padding:54px 0}
+  .flabel{min-width:100%}
+  .hero .wrap{padding:48px 0 100px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#activities">Skip to activities</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Ecuador Adventure Guide home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1f5a40"/><ellipse cx="32" cy="31" rx="17" ry="21" fill="#7cc36a"/><ellipse cx="25" cy="30" rx="5" ry="7.5" fill="#0f2e22" transform="rotate(-18 25 30)"/><ellipse cx="39" cy="30" rx="5" ry="7.5" fill="#0f2e22" transform="rotate(18 39 30)"/><path d="M27 43q5 3 10 0" stroke="#0f2e22" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <span>Ecuador Adventure Guide</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#hubs">Hubs</a>
+      <a href="#activities">Activities</a>
+      <a href="#youtube">YouTube Ideas</a>
+      <a href="#safety">Safety &amp; Tips</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Andes · Coast · Amazon · Galápagos</span>
+      <h1 id="hero-title">Ecuador <span>Adventure</span> Guide</h1>
+      <p class="lead">Swing over a canyon in Baños, fly a cloud-forest zipline in Mindo, skydive over the Pacific coast, ski down a volcano, or paddle into the Amazon. Twelve adventures, each with how to do it, what it costs, safety notes and verified operator contacts.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#activities">Explore activities</a>
+        <a class="btn btn-ghost" href="#youtube">YouTube ideas for Chase the Heat</a>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="Guide at a glance">
+      <h2>At a glance</h2>
+      <div class="stats">
+        <div class="stat"><b>12</b><span>detailed activities</span></div>
+        <div class="stat"><b>4</b><span>regions to explore</span></div>
+        <div class="stat"><b>3</b><span>adventure hubs</span></div>
+        <div class="stat"><b>USD</b><span>Ecuador's currency</span></div>
+      </div>
+    </aside>
+  </div>
+  <svg class="mountains" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 L0 60 L180 22 L300 52 L470 8 L640 50 L800 26 L960 58 L1120 18 L1290 50 L1440 30 L1440 90 Z" fill="#f6efe4" opacity=".35"/><path d="M0 90 L0 72 L220 40 L380 66 L560 34 L760 70 L940 44 L1130 68 L1300 42 L1440 62 L1440 90 Z" fill="#fbf7f0"/></svg>
+</section>
+
+<section class="hubs" id="hubs" aria-labelledby="hubs-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Where to base yourself</p>
+      <h2 class="title" id="hubs-title">Adventure hubs</h2>
+      <p>Three places put most of Ecuador's adventures within easy reach.</p>
+    </div>
+    <div class="hub-grid">
+      <article class="hub">
+        <div class="art" style="background:linear-gradient(160deg,#1f5a40,#6aa86f)">
+          <svg viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150 L90 50 L150 95 L250 20 L330 90 L400 55 L400 150 Z" fill="#0f2e22" opacity=".55"/><path d="M250 20 L272 42 L262 38 L250 46 L238 37 Z" fill="#fff" opacity=".85"/><path d="M190 150 q20 -40 10 -80" stroke="#bfe3f2" stroke-width="6" fill="none" opacity=".8"/></svg>
+        </div>
+        <div class="body">
+          <h3>Baños de Agua Santa</h3>
+          <p class="tag">The adventure capital</p>
+          <p>A small valley town at about 1,820 m where the Andes drop toward the Amazon. Rafting, canyoning, canopy, paragliding, the Casa del Árbol swing, the waterfall bike route and volcanic hot springs all start here. Buses from Quito's Quitumbe terminal take roughly 3 to 3.5 hours.</p>
+          <ul class="chips"><li>Rafting</li><li>Canyoning</li><li>Swing at the End of the World</li><li>Paragliding</li><li>Hot springs</li><li>Mountain biking</li></ul>
+        </div>
+      </article>
+      <article class="hub">
+        <div class="art" style="background:linear-gradient(160deg,#2f6b4a,#9cc48a)">
+          <svg viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 Q100 60 200 100 T400 80 L400 150 L0 150 Z" fill="#17402f" opacity=".6"/><path d="M0 40 L400 120" stroke="#fff" stroke-width="2" opacity=".7"/><circle cx="120" cy="64" r="6" fill="#e8742c"/></svg>
+        </div>
+        <div class="body">
+          <h3>Mindo</h3>
+          <p class="tag">Cloud forest nature &amp; zip lines</p>
+          <p>A cloud-forest village about 80 km, roughly an hour and a half, from Quito on the western Andean slope. Known for birding, butterflies, waterfalls and canopy circuits of around ten ziplines strung across forested valleys.</p>
+          <ul class="chips"><li>Zipline / canopy</li><li>Birdwatching</li><li>Waterfalls</li><li>Nature walks</li></ul>
+        </div>
+      </article>
+      <article class="hub">
+        <div class="art" style="background:linear-gradient(160deg,#2b7a9b,#f2b36b)">
+          <svg viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true"><circle cx="320" cy="45" r="22" fill="#ffe1a8"/><path d="M0 105 Q50 95 100 105 T200 105 T300 105 T400 105 L400 150 L0 150 Z" fill="#1d5f7a" opacity=".7"/><path d="M150 30 q10 -10 20 0 q10 -10 20 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M170 32 l0 22" stroke="#fff" stroke-width="2"/></svg>
+        </div>
+        <div class="body">
+          <h3>The Coast</h3>
+          <p class="tag">Skydiving &amp; coastal air and water thrills</p>
+          <p>Sea-level air is the natural home for skydiving in Ecuador. Skydive Los Garrapateros flies from Los Perales airport in San Vicente, Manabí, across the bay from Bahía de Caráquez. The coast is also where Crucita's cliffs are known for paragliding and hang gliding.</p>
+          <ul class="chips"><li>Tandem skydiving</li><li>Coastal paragliding</li><li>Beaches</li><li>Seafood &amp; coastal ají</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="activities" aria-labelledby="act-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Find your adventure</p>
+      <h2 class="title" id="act-title">Activities</h2>
+      <p>Search by name, place or operator, then narrow by type and region. Open any card for the full details.</p>
+    </div>
+
+    <div class="tools" role="search" aria-label="Filter activities">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label for="q" class="skip">Search activities</label>
+        <input id="q" type="search" placeholder="Search activities, places, operators… e.g. Baños, rafting, Geotours" autocomplete="off">
+      </div>
+      <div class="frow" role="group" aria-label="Filter by category">
+        <span class="flabel">Type</span>
+        <button class="pill cat" data-cat="all" aria-pressed="true">All</button>
+        <button class="pill cat" data-cat="extreme" aria-pressed="false">Extreme</button>
+        <button class="pill cat" data-cat="nature" aria-pressed="false">Nature</button>
+        <button class="pill cat" data-cat="water" aria-pressed="false">Water</button>
+        <button class="pill cat" data-cat="air" aria-pressed="false">Air</button>
+      </div>
+      <div class="frow" role="group" aria-label="Filter by region">
+        <span class="flabel">Region</span>
+        <button class="pill region" data-reg="all" aria-pressed="true">All Regions</button>
+        <button class="pill region" data-reg="andes" aria-pressed="false">Andes / Highlands</button>
+        <button class="pill region" data-reg="coast" aria-pressed="false">Coast</button>
+        <button class="pill region" data-reg="amazon" aria-pressed="false">Amazon</button>
+        <button class="pill region" data-reg="galapagos" aria-pressed="false">Galápagos</button>
+      </div>
+    </div>
+
+    <div class="meta">
+      <span id="count" aria-live="polite">Showing 12 of 12 activities</span>
+      <button class="linkbtn" id="resetTop" type="button" hidden>Reset filters</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="empty" id="empty" role="status">
+      <h3>No activities match</h3>
+      <p>Try a different word, or clear the search and filters.</p>
+      <button class="btn btn-primary" id="resetEmpty" type="button">Reset filters</button>
+    </div>
+  </div>
+</section>
+
+<section class="yt" id="youtube" aria-labelledby="yt-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">For Johnny Scoville · Chase the Heat</p>
+      <h2 class="title" id="yt-title">YouTube ideas</h2>
+      <p>Six filmable episode concepts that pair Ecuador's adventures with its ají culture. Each one has a hook, a route and shots worth getting.</p>
+    </div>
+    <div class="yt-grid">
+      <article class="yt-card">
+        <span class="ep">Episode idea 1</span>
+        <h3>Market ají crawl</h3>
+        <p><b>Hook:</b> "Every Ecuadorian market has its own ají. How many can I handle in one day?"</p>
+        <ul>
+          <li>Taste house-made ají at Baños' central market, then Otavalo's market in the highlands, and a coastal market for seafood-stall sauces.</li>
+          <li>Ask each vendor what's in their ají: tree tomato, onion, cilantro, rocoto or local chilies.</li>
+          <li>Rate each on heat, flavor and "would I put this on everything."</li>
+          <li><b>Shots:</b> sauce bowls lined up, vendor interviews, close-ups of spoons.</li>
+        </ul>
+      </article>
+      <article class="yt-card">
+        <span class="ep">Episode idea 2</span>
+        <h3>Spicy challenges at iconic spots</h3>
+        <p><b>Hook:</b> "Hot sauce on the Swing at the End of the World."</p>
+        <ul>
+          <li>Eat a Chase the Heat sauce mid-swing at Casa del Árbol in Baños, with Tungurahua in the background on a clear day.</li>
+          <li>Repeat at a Cotopaxi or Chimborazo viewpoint, where altitude and cold air change how heat feels.</li>
+          <li>Keep reactions honest and the crew safely harnessed or behind barriers.</li>
+          <li><b>Shots:</b> wide swing arc, summit panorama, reaction close-up.</li>
+        </ul>
+      </article>
+      <article class="yt-card">
+        <span class="ep">Episode idea 3</span>
+        <h3>Coast vs. Andes heat</h3>
+        <p><b>Hook:</b> "Which side of Ecuador brings the heat?"</p>
+        <ul>
+          <li>Coast: ceviches and peanut (maní) based coastal ají served with seafood.</li>
+          <li>Andes: highland ají criollo and rocoto-style sauces with potatoes, mote and grilled meats.</li>
+          <li>Split-screen taste test, then a local panel picks a winner.</li>
+          <li><b>Shots:</b> beachfront ceviche stand vs. highland market stall.</li>
+        </ul>
+      </article>
+      <article class="yt-card">
+        <span class="ep">Episode idea 4</span>
+        <h3>Amazon &amp; jungle combos</h3>
+        <p><b>Hook:</b> "River-to-table heat in the rainforest."</p>
+        <ul>
+          <li>Look for wild jungle chilies with a local guide, and learn which ones locals actually eat.</li>
+          <li>Try maito, fish or meat wrapped in leaves and cooked over fire, with ají on the side.</li>
+          <li>River-to-table challenge: catch or buy the fish, cook it, then add heat.</li>
+          <li><b>Shots:</b> canoe arrival, leaf-wrapped maito opening, jungle night ambience.</li>
+        </ul>
+      </article>
+      <article class="yt-card">
+        <span class="ep">Episode idea 5</span>
+        <h3>Cooking collabs</h3>
+        <p><b>Hook:</b> "A local family teaches me their ají from scratch."</p>
+        <ul>
+          <li>Cook with Ecuadorian home cooks, market vendors or chefs, grinding chilies, onion and herbs by hand.</li>
+          <li>Compare their fresh ají with a bottled Chase the Heat sauce in a friendly side-by-side.</li>
+          <li>End with a shared meal and the family's verdict on the guest sauce.</li>
+          <li><b>Shots:</b> mortar and pestle, hands at work, table full of dishes.</li>
+        </ul>
+      </article>
+      <article class="yt-card">
+        <span class="ep">Episode idea 6</span>
+        <h3>Hot springs + heat: fire and water</h3>
+        <p><b>Hook:</b> "Spicy food in a hot spring. Fire meets water."</p>
+        <ul>
+          <li>Film at Termas de la Virgen in Baños, under the waterfall, or at Papallacta's thermal pools.</li>
+          <li>Taste progressively hotter sauces, then cool off in the pools and talk about why heat feels different in hot water.</li>
+          <li>Ask the venue before filming or bringing food into pool areas.</li>
+          <li><b>Shots:</b> steam rising, waterfall backdrop, sauce lineup on the pool edge.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="safety" aria-labelledby="safety-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Before you go</p>
+      <h2 class="title" id="safety-title">Safety notes &amp; general travel tips</h2>
+      <p>Ecuador packs a lot of altitude, weather and terrain into a small country. A little planning makes the adventures safer and more fun.</p>
+    </div>
+    <div class="safe-grid">
+      <div class="safe">
+        <h3>Altitude &amp; acclimatization</h3>
+        <ul>
+          <li>Quito sits at about 2,850 m. Take the first day or two easy, drink water and go easy on alcohol.</li>
+          <li>Cotopaxi, Chimborazo and Cayambe climbs go well above 5,000 m. Build up with lower hikes first.</li>
+          <li>For ski mountaineering, Ecuador Eco Adventures recommends 5 to 7 days of acclimatization with acclimatization climbs first.</li>
+          <li>Headache, nausea or dizziness that gets worse is a sign to descend and seek help.</li>
+        </ul>
+      </div>
+      <div class="safe">
+        <h3>Money &amp; currency</h3>
+        <ul>
+          <li>Ecuador uses the US dollar, so prices here are in USD.</li>
+          <li>Carry small bills and coins. Markets, buses and small operators often prefer cash.</li>
+          <li>Some tour prices are quoted before tax. Geotours, for example, notes its rafting price excludes 15% tax.</li>
+        </ul>
+      </div>
+      <div class="safe">
+        <h3>Weather &amp; seasons</h3>
+        <ul>
+          <li>Expect rain in any month around Baños, which sits on the edge of the cloud forest. Drier stretches are usually June to September, and briefly December and January.</li>
+          <li>High volcanoes can swing from strong sun to storms or blizzard conditions within hours. Start early and turn back if weather closes in.</li>
+          <li>River levels change rafting difficulty. Brothers of the Trails runs its harder Pastaza section (level III–IV) roughly October to February, depending on conditions.</li>
+          <li>Paragliding and skydiving depend on weather and may be rescheduled.</li>
+        </ul>
+      </div>
+      <div class="safe">
+        <h3>Insurance &amp; extreme sports</h3>
+        <ul>
+          <li>Check that your travel insurance covers the activities you plan, such as skydiving, rafting, canyoning, paragliding and high-altitude climbing. Many standard policies exclude them.</li>
+          <li>For glacier climbs, confirm rescue and evacuation cover.</li>
+          <li>Keep operator contacts and your policy number saved offline.</li>
+        </ul>
+      </div>
+      <div class="safe">
+        <h3>Choosing operators</h3>
+        <ul>
+          <li>Before paying for rafting, canyoning or ziplining, look at the helmets, harnesses and life jackets, and ask how long the guide has run that route.</li>
+          <li>Prefer operators with a real office and recent reviews.</li>
+          <li>For high mountains, use certified guides. Glacier travel needs rope skills and crevasse awareness.</li>
+        </ul>
+      </div>
+      <div class="safe">
+        <h3>Transport &amp; personal safety</h3>
+        <ul>
+          <li>Agree on taxi fares before you ride, especially for trips up to Casa del Árbol.</li>
+          <li>Watch phones and bags in cafés and hostel dorms. Petty theft is the most common problem for visitors.</li>
+          <li>Check current government travel advice for Ecuador before you go, since conditions vary by region.</li>
+          <li>On the bike route, test brakes before leaving the shop, wear a helmet and ride single file on the shoulder.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="disclaimer" role="note">
+      <b>Disclaimer:</b> Operators, prices, hours, age and weight limits, and weather or river conditions change often. Details here were checked against public operator and travel pages in December 2026 and are approximate. Always confirm directly with the operator or site locally before booking or traveling. Adventure sports carry inherent risks; take part at your own discretion and with qualified guides.
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#17402f"/><ellipse cx="32" cy="31" rx="17" ry="21" fill="#7cc36a"/><ellipse cx="25" cy="30" rx="5" ry="7.5" fill="#0b2219" transform="rotate(-18 25 30)"/><ellipse cx="39" cy="30" rx="5" ry="7.5" fill="#0b2219" transform="rotate(18 39 30)"/><path d="M27 43q5 3 10 0" stroke="#0b2219" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <div><b>Curated by Bizzle</b><small>Ecuador Adventure Guide · Nunya Bizz</small></div>
+    </div>
+    <p>Made for travelers and creators planning an Ecuador trip. Confirm operators, prices and conditions locally before booking.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var ICONS = {
+    air: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-9 9h18a9 9 0 0 0-9-9z"/><path d="M3 12c3 0 4 3 6 3M21 12c-3 0-4 3-6 3M12 3v9M8 15l4 6 4-6"/></svg>',
+    extreme: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+    water: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15c2 0 2-1.5 4-1.5S8 15 10 15s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 19c2 0 2-1.5 4-1.5S8 19 10 19s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M12 3c2 3 4 5 4 7a4 4 0 0 1-8 0c0-2 2-4 4-7z"/></svg>',
+    nature: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20 9 8l4 7 2-3 6 8z"/><circle cx="17" cy="6" r="2.5"/></svg>'
+  };
+  var CAT_LABEL = {extreme:"Extreme", nature:"Nature", water:"Water", air:"Air"};
+  var REG_LABEL = {andes:"Andes / Highlands", coast:"Coast", amazon:"Amazon", galapagos:"Galápagos"};
+
+  var A = [
+    {
+      id:"skydiving", title:"Tandem Skydiving", cats:["extreme","air"], regs:["coast"],
+      summary:"Jump tandem with a certified instructor over Ecuador's Pacific coast, with sea-level air and beach views below.",
+      price:"Tandem from $310 USD at Skydive Los Garrapateros",
+      how:["Book ahead: Los Garrapateros runs tandem jumps on Saturdays, Sundays and national holidays.","Contact them by phone or WhatsApp to confirm a date, then pay the reservation deposit they request ($100 at Los Garrapateros).","Arrive at Los Perales airport in San Vicente, Manabí, across from Bahía de Caráquez.","Get about 20 minutes of ground training, then jump from about 10,500 ft strapped to your instructor."],
+      req:["Los Garrapateros lists a maximum weight of 95 kg; if you weigh more, contact them first.","No experience needed for a tandem jump.","Tell the operator about heart, back or other medical conditions before booking."],
+      prices:["Skydive Los Garrapateros: tandem jump $310 USD.","Skydiver Ecuador: price not published on the pages checked; ask directly."],
+      safety:["Ask whether instructors hold recognized certifications. Los Garrapateros says its instructors hold USPA licenses.","Confirm video options, weather policy and refund rules before paying a deposit.","Follow every instruction from your tandem instructor during exit, freefall and landing."],
+      ops:[
+        {name:"Skydive Los Garrapateros", where:"Los Perales airport, San Vicente, Manabí (coast)", links:[["Website","https://skydiveecuadorgarrapateros.com/"],["Phone / WhatsApp","tel:+593939520871","(+593) 093-952-0871"]]},
+        {name:"Skydiver Ecuador", where:"Contact details from its official Facebook page; website now focuses on founder Edgar Narváez", links:[["Website","https://skydiverecuador.com/"],["Facebook","https://www.facebook.com/skydiverecuador"],["Phone","tel:+593961149099","+593 96 114 9099"],["Email","mailto:contact@ragdeadventures.com","contact@ragdeadventures.com"]]}
+      ],
+      tags:"skydiving skydive parachute tandem freefall garrapateros san vicente manabi bahia de caraquez coast"
+    },
+    {
+      id:"ski", title:"Ski Mountaineering on the Volcanoes", cats:["extreme","nature"], regs:["andes"],
+      summary:"Climb a glaciated volcano, then ski down from the summit: Chimborazo, Cotopaxi, Cayambe or Antisana, arranged on request.",
+      price:"Price on request (no public rate listed)",
+      how:["Contact Ecuador Eco Adventures to plan dates; ski mountaineering tours run strictly on request, about 5 to 6 tours a year.","Spend 5 to 7 days acclimatizing with acclimatization climbs.","Climb the glacier to the summit with a certified ski mountaineering guide.","The guide picks the safest ski line, checking for crevasses, ice bridges and cliffs, then you ski down."],
+      req:["Advanced skiers only: strong on variable snow and experienced in glacier travel.","Bring all your own gear: skis, boots, skins, harness, crampons, avalanche kit and glacier gear. There are no ski or glacier equipment rentals in Ecuador.","High fitness and altitude tolerance are essential."],
+      prices:["No public price listed. The operator notes guide rates are higher because of demanding logistics and terrain; request a quote."],
+      safety:["Chimborazo's upper glacier is about 30° to 40°, Cotopaxi about 35° to 40°.","Weather can change from intense sun to storms within hours.","Only go with certified guides experienced in glacier and ski travel."],
+      ops:[
+        {name:"Ecuador Eco Adventures", where:"Riobamba-based operator, founded 2006", links:[["Website","https://www.ecuadorecoadventures.com/climb-and-ski-in-ecuador/"],["Phone","tel:+593998311282","+593 998 311 282"],["Phone","tel:+59332924202","+593 3 292 4202"],["Email","mailto:adventuresecuador@gmail.com","adventuresecuador@gmail.com"]]}
+      ],
+      tags:"ski skiing ski mountaineering glacier chimborazo cotopaxi cayambe antisana volcano snow ecuador eco adventures"
+    },
+    {
+      id:"rafting", title:"Whitewater Rafting", cats:["extreme","water"], regs:["andes","amazon"],
+      summary:"Paddle the Pastaza River below Baños, from family-friendly sections to harder level III–IV runs when water levels allow.",
+      price:"From about $30 USD per person",
+      how:["Choose a section: Geotours runs a family section of the Pastaza; Brothers of the Trails offers level III–III+ and a level III–IV option.","Morning departures are typical. Brothers of the Trails starts at 9 am.","Get a safety briefing, gear up with helmet and life jacket, and paddle with your guide's commands.","Geotours also sells a full-day canopy and rafting combo."],
+      req:["Brothers of the Trails says adults and children are allowed; minimum 4 people for its listed price.","Geotours' family section requires a minimum of 2 people.","Be able to swim and be comfortable in moving water; tell guides about medical conditions."],
+      prices:["Geotours: Pastaza family section from $30 per person (price excludes 15% tax).","Geotours: canopy and rafting full-day combo from $50 per person.","Brothers of the Trails: $30 per person, minimum 4 people, includes lunch, transport, photos and video."],
+      safety:["Wear the helmet and life jacket at all times on the water.","River levels change with rain; harder sections depend on conditions.","Listen to the safety kayaker and guides, and know what to do if you fall out."],
+      ops:[
+        {name:"Geotours", where:"Ambato y Halflants, Baños de Agua Santa · since 1991", links:[["Website","https://www.geotoursbanios.com/"],["WhatsApp","https://wa.me/593995433293","+593 99 543 3293","wa"],["Email","mailto:sales@geotoursbanios.com","sales@geotoursbanios.com"]]},
+        {name:"Brothers of the Trails", where:"Luis A. Martínez y Manuel Sánchez, Baños", links:[["Website","https://www.brothersofthetrails.com/rafting-banos-ecuador-tours.html"],["Phone","tel:+593981694862","+593 98 169 4862"],["Email","mailto:brothersofthetrails@gmail.com","brothersofthetrails@gmail.com"]]}
+      ],
+      tags:"rafting whitewater river pastaza topo banos rapids geotours brothers of the trails"
+    },
+    {
+      id:"zipline", title:"Ziplining / Canopy", cats:["air","nature"], regs:["andes"],
+      summary:"Glide across cloud-forest valleys in Mindo or over Baños canyons, including superman and face-down styles.",
+      price:"Baños canopy about $20–25 USD per person",
+      how:["In Mindo, head to a canopy circuit on the road to the waterfalls. Mindo Canopy Adventures runs 10 cables.","In Baños, Puntzan Canopy on the road to Runtún offers canopy and an extreme circuit with rappel and bridges.","Get fitted with harness, helmet and gloves, and follow the guides' braking instructions.","Try styles like superman (face-down) or tandem where offered."],
+      req:["Puntzan lists a minimum age of 6 with parental permission on its canopy page; its FAQ recommends age 8.","Weight limits vary by source: Puntzan lists 140 kg on the tour page and 110 kg in its FAQ. Confirm before booking.","Short walks between platforms mean moderate fitness is enough."],
+      prices:["Puntzan Canopy, Baños: $20–25 per person; photos $5 on request.","Mindo: a booking-site listing for a 10-cable Mindo zipline tour showed about $20.52 per person. Confirm with the operator."],
+      safety:["Check harnesses, helmets and cable condition before you go.","Keep hands on the harness, not the cable, unless told otherwise.","Secure phones and cameras with straps."],
+      ops:[
+        {name:"Mindo Canopy Adventures", where:"Km 2.5 Vía Las Cascadas, Mindo", links:[["Website","https://www.mindocanopy.com/"],["Phone / WhatsApp","tel:+593994530624","+593 99 453 0624"],["Phone","tel:+593967987936","+593 96 798 7936"]]},
+        {name:"Puntzan Canopy", where:"Vía a Runtún, Km 3, Baños", links:[["Website","https://www.puntzancanopy.com/"],["Phone","tel:+593983246553","(+593) 983 246 553"],["Phone","tel:+593985622402","(+593) 985 622 402"],["Email","mailto:puntzancanopy@hotmail.com","puntzancanopy@hotmail.com"]]}
+      ],
+      tags:"zipline zip line canopy tirolesa mindo banos puntzan cloud forest superman"
+    },
+    {
+      id:"canyoning", title:"Canyoning", cats:["extreme","water"], regs:["andes"],
+      summary:"Descend jungle canyons near Baños by rappelling waterfalls, sliding and jumping into pools.",
+      price:"About $30–70 USD per person, depending on canyon",
+      how:["Pick a canyon by level: Geotours offers Chamana for beginners, Río Blanco, and the harder Cashaurco canyon about 45 minutes from Baños.","Gear up with wetsuit, helmet and harness provided by the operator.","Follow your guide down rappels, slides and jumps.","Puntzan Canopy also runs a 2-hour canyoning trip."],
+      req:["Puntzan lists minimum age 6 with parental permission; its FAQ recommends 8.","Basic fitness and comfort with heights and water.","Harder canyons like Cashaurco suit more experienced adventurers."],
+      prices:["Puntzan Canopy: $30 per person, 2 hours.","Geotours: Chamana $30, Río Blanco $35, Cashaurco $70 per person."],
+      safety:["Never jump or rappel without the guide's signal.","Water levels can rise quickly after rain; operators may cancel.","Wear the helmet even in pools, and watch for slippery rock."],
+      ops:[
+        {name:"Puntzan Canopy", where:"Vía a Runtún, Km 3, Baños", links:[["Website","https://www.puntzancanopy.com/canyoning-banos-ecuador"],["Phone","tel:+593983246553","(+593) 983 246 553"],["Phone","tel:+593985622402","(+593) 985 622 402"],["Email","mailto:puntzancanopy@hotmail.com","puntzancanopy@hotmail.com"]]},
+        {name:"Geotours", where:"Ambato y Halflants, Baños de Agua Santa", links:[["Website","https://www.geotoursbanios.com/tours/canyoning-tours-banos-ecuador"],["WhatsApp","https://wa.me/593995433293","+593 99 543 3293","wa"],["Email","mailto:sales@geotoursbanios.com","sales@geotoursbanios.com"]]}
+      ],
+      tags:"canyoning canyoneering barranquismo rappel waterfall canyon cashaurco chamana rio blanco banos"
+    },
+    {
+      id:"paragliding", title:"Paragliding", cats:["air","extreme"], regs:["andes","coast"],
+      summary:"Fly tandem with a pilot over Baños and the Andes from Cerro Nitón, or watch coastal pilots launch at Crucita.",
+      price:"From about $75 USD per person in Baños",
+      how:["Book a tandem flight in Baños. Explorsierra starts around 2:30 pm and drives about 45 minutes to Nitón.","Get a safety briefing and gear up with the pilot.","Run a few steps at launch and fly for roughly 15 to 20 minutes.","On the coast, Crucita in Manabí is known for paragliding and hang gliding on steady sea breezes."],
+      req:["No experience needed for tandem flights.","Bring gloves, sunglasses, water and warm layers.","Pilots may set weight limits; ask when booking."],
+      prices:["Explorsierra, Baños: from $75, half day, includes tandem equipment, transport and guide.","A booking-site listing for a Baños tandem tour showed $77.95 per person."],
+      safety:["Flights depend on wind and weather and can be cancelled; ask about refunds.","Wear closed shoes suitable for running the launch and landing.","Follow the pilot's instructions during launch and landing."],
+      ops:[
+        {name:"Explorsierra", where:"Luis A. Martínez 225, Baños de Agua Santa", links:[["Website","https://www.explorsierra.com/tour-ecuador/parapente-en-banos"],["Phone","tel:+593968644469","+593 96 864 4469"],["Email","mailto:explorsierraexpediciones@gmail.com","explorsierraexpediciones@gmail.com"]]}
+      ],
+      tags:"paragliding parapente tandem fly niton pelileo banos crucita canoa coast"
+    },
+    {
+      id:"swing", title:"The Swing at the End of the World", cats:["extreme","nature"], regs:["andes"],
+      summary:"Swing out over the canyon at Casa del Árbol above Baños, with views toward Tungurahua volcano on clear days.",
+      price:"Entry about $1 USD per person (reported by travel guides)",
+      how:["Get there from Baños by local bus, taxi or on foot. Travel guides report the bus at about $1 one way and taxis from about $10 one way.","Pay entry and take turns on the treehouse swings.","Explore the tarabita, fish lagoon and viewpoints on site.","Go early to avoid crowds, or hike back down to Baños."],
+      req:["Suitable for most ages; children have their own smaller swings.","Hold on firmly and follow staff instructions.","The site sits high above Baños, so dress in layers."],
+      prices:["Entry about $1 per person, per travel guides.","Local bus about $1 one way; taxi from about $10 one way (travel guide reports)."],
+      safety:["Don't stand or lean out near the edge while waiting.","Secure phones and cameras before swinging.","Clouds often hide Tungurahua; mornings are often clearer."],
+      ops:[
+        {name:"La Casa del Árbol", where:"Mountains above Baños, run by the Sánchez Ubilluz family · open 8:30 to 18:30, every day", links:[["Website","https://lacasadelarbol.ec/"],["Phone","tel:+593983858733","+593 98 385 8733"]]}
+      ],
+      tags:"swing end of the world casa del arbol treehouse banos runtun tungurahua viewpoint"
+    },
+    {
+      id:"volcano", title:"Volcano Hiking & Climbing", cats:["extreme","nature"], regs:["andes"],
+      summary:"From day hikes to Quilotoa and Rucu Pichincha to glacier summit climbs on Cotopaxi and Chimborazo.",
+      price:"Quilotoa community entry $2 USD; guided climbs vary",
+      how:["Warm up with Rucu Pichincha above Quito or the Quilotoa crater rim.","For Cotopaxi or Chimborazo, book a certified guide and plan acclimatization days.","Ecuador Eco Adventures runs a 6-day Cotopaxi and Chimborazo program that starts with Rucu Pichincha and Iliniza Norte.","Summit attempts usually start around midnight."],
+      req:["Good fitness; glacier climbs need crampon and rope skills taught by guides.","Acclimatize before going above 5,000 m.","Quilotoa is open daily; entry 08:00–16:00, exit by 17:00."],
+      prices:["Quilotoa community entry: $2 per person ($1 for children and seniors).","Guided Cotopaxi and Chimborazo climbs: ask operators for current prices."],
+      safety:["Turn around if altitude sickness symptoms worsen.","Weather changes fast; carry layers, sun protection and water.","Use ASEGUIM-certified mountain guides for glacier routes."],
+      ops:[
+        {name:"Ecuador Eco Adventures", where:"Cotopaxi and Chimborazo climbing programs", links:[["Website","https://www.ecuadorecoadventures.com/climb-cotopaxi-and-chimborazo/"],["Phone","tel:+593998311282","+593 998 311 282"],["Email","mailto:adventuresecuador@gmail.com","adventuresecuador@gmail.com"]]},
+        {name:"Quilotoa community tourism", where:"Quilotoa crater lake, Cotopaxi province", links:[["Website","https://www.quilotoa.com/ayuda.html"]]}
+      ],
+      tags:"volcano hiking climbing trek cotopaxi chimborazo quilotoa rucu pichincha iliniza summit glacier"
+    },
+    {
+      id:"galapagos", title:"Galápagos Activities", cats:["nature","water"], regs:["galapagos"],
+      summary:"Snorkel with sea lions and turtles, take day tours to nearby islands, dive, or kayak along wildlife-rich shores.",
+      price:"Day tours about $130–245 USD; park entry $200 for foreign adults",
+      how:["Fly to Baltra or San Cristóbal from Quito or Guayaquil.","Buy the TCT transit card before the flight and pay the national park fee in cash on arrival.","Base yourself on Santa Cruz, San Cristóbal or Isabela and book day tours.","Darwin Scuba Dive on Santa Cruz offers bay tours, snorkeling and island day trips."],
+      req:["Bring cash for the park fee.","Snorkeling suits most swimmers; diving needs certification or a discover dive with an instructor.","Respect park rules: keep distance from wildlife and stay with guides."],
+      prices:["Galápagos National Park fee: $200 foreign adults, $100 foreign children under 12; TCT card $20 per person (reported by a Galápagos tour operator).","Darwin Scuba Dive: Isabela day tour $155, Bartolomé $245, Pinzón $130, Floreana land tour $140."],
+      safety:["Use reef-safe sun protection and drink plenty of water.","Currents can be strong; follow guides and wear flotation if offered.","Seas can be rough between islands; bring motion-sickness remedies."],
+      ops:[
+        {name:"Darwin Scuba Dive", where:"Santa Cruz Island, Galápagos", links:[["Website","https://galapagosdarwinscubadive.com/santa-cruz/"],["Phone","tel:+593990014256","+593 99 001 4256"],["Phone","tel:+593993731079","+593 99 373 1079"],["Email","mailto:sales@galapagosdarwinscubadive.com","sales@galapagosdarwinscubadive.com"]]}
+      ],
+      tags:"galapagos snorkel snorkeling diving scuba kayak island hopping santa cruz isabela bartolome sea lions turtles"
+    },
+    {
+      id:"amazon", title:"Amazon Jungle Trips", cats:["nature","water"], regs:["amazon"],
+      summary:"Multi-day lodge stays in Cuyabeno and Yasuní, or shorter jungle trips around Tena and Misahuallí, with canoe rides, hikes and wildlife.",
+      price:"Cuyabeno Lodge 3-day tour from $239 USD per person",
+      how:["Choose a region: Cuyabeno (lakes and flooded forest), Yasuní (Tiputini river lodges), or Tena / Misahuallí for shorter trips.","Travel to the park entrance or meeting point, often by bus or a flight to Coca for Yasuní.","Continue by motorized canoe to the lodge.","Join guided walks, canoe trips, night walks and community visits."],
+      req:["Moderate fitness for jungle hikes; Wild Mandari offers an optional 7-hour hike.","Bring insect repellent, light long sleeves, rain gear and a dry bag.","Cuyabeno Lodge gives children 5 to 12 a 30% discount; children up to 4 are free."],
+      prices:["Cuyabeno Lodge 3-day tour, per person, double occupancy: suite $419, deluxe $379, standard plus $339, standard $299, dormitory $239.","Wild Mandari (Yasuní), 7-day tour: $1,470 per person (2026 price), $1,590 (2027)."],
+      safety:["Follow guides around wildlife such as caimans and snakes.","Stay hydrated and use insect protection.","Carry any personal medication; lodges are remote."],
+      ops:[
+        {name:"Cuyabeno Lodge", where:"Cuyabeno Wildlife Reserve · office: E9 Leonidas Plaza N24-73, Quito", links:[["Website","https://cuyabenolodge.com.ec/"],["Phone","tel:+593969257630","+593 96 925 7630"],["Email","mailto:info@cuyabenolodge.com.ec","info@cuyabenolodge.com.ec"]]},
+        {name:"Wild Mandari", where:"Tiputini river, Yasuní National Park", links:[["Website","https://wildmandari.com/yasuni-jungle-explorer/"],["WhatsApp","https://wa.me/593980585113","+593 98 058 5113","wa"],["Email","mailto:info@wildmandari.com","info@wildmandari.com"]]}
+      ],
+      tags:"amazon jungle rainforest cuyabeno yasuni tena misahualli lodge canoe wildlife siona tiputini"
+    },
+    {
+      id:"biking", title:"Mountain Biking", cats:["nature","extreme"], regs:["andes"],
+      summary:"Ride the downhill Ruta de las Cascadas from Baños to Río Verde, or take a guided downhill from the Chimborazo or Cotopaxi area.",
+      price:"Bike rental about $5–10 USD per day in Baños",
+      how:["Rent a bike in Baños and ride the waterfall road down the Pastaza canyon, about 18 to 20 km, mostly downhill.","Stop at waterfalls such as Manto de la Novia, where a tarabita crosses the gorge.","Return by chiva (open-sided bus) or truck that carries bikes, or ride back up.","For high-altitude descents, book a guided ride such as Imagine Ecuador's Chimborazo downhill."],
+      req:["Basic bike handling; the route is mostly downhill but shares the road with traffic.","Wear a helmet.","Guided volcano descents need comfort on gravel and altitude."],
+      prices:["Baños bike rental: about $5–10 per day (local guide report); Imagine Ecuador lists $10 for the day and chiva tickets at $5 per person per route.","Manto de la Novia tarabita: $2.","Imagine Ecuador Chimborazo bike descent: $120 per person for 2–3 people, $75 per person for larger groups."],
+      safety:["Test the brakes before leaving the shop.","Start by 8 or 9 am when traffic is lighter, and ride single file on the shoulder.","Watch for buses, trucks and wet roads."],
+      ops:[
+        {name:"Imagine Ecuador", where:"Biking tours and rentals; departures from Baños or Quito", links:[["Website","https://www.imagineecuador.com/biking-tours-ecuador/"],["Phone","tel:+593985238214","(+593) 98 523 8214"]]},
+        {name:"Brothers of the Trails", where:"Baños · lists bicycle rental among its services", links:[["Website","https://www.brothersofthetrails.com/"],["Phone","tel:+593981694862","+593 98 169 4862"],["Email","mailto:brothersofthetrails@gmail.com","brothersofthetrails@gmail.com"]]}
+      ],
+      tags:"mountain biking bike cycling ruta de las cascadas waterfall route banos rio verde cotopaxi chimborazo downhill"
+    },
+    {
+      id:"hotsprings", title:"Hot Springs", cats:["nature","water"], regs:["andes"],
+      summary:"Soak in volcanic thermal pools at Termas de la Virgen in Baños, beneath a waterfall, or at Papallacta on the road east of Quito.",
+      price:"Termas de la Virgen $4 USD adult · Papallacta $10.50 USD adult",
+      how:["In Baños, walk from the Basílica toward the Cabellera de la Virgen waterfall to reach Termas de la Virgen.","Buy tickets at the pool ticket office.","At Papallacta, travel about 65 km east of Quito on the road to Baeza.","Rotate between pools of different temperatures and rest between soaks."],
+      req:["Bring or rent a towel and swimsuit; Papallacta rents towels for $1 with a $5 deposit.","Papallacta advises against pool use during pregnancy, with heart or blood pressure problems, recent surgery, epilepsy, or after alcohol.","Evenings are popular with locals; early morning is quieter."],
+      prices:["Termas de la Virgen: adult $4, reduced $2. Hours 05:00–21:30; ticket sales close 20:30.","Papallacta thermal pools: adult $10.50, children 3–11 and seniors $5.25. Pool entry 06:00–21:00."],
+      safety:["Limit time in the hottest pools and drink water.","Watch belongings in changing areas.","Don't soak if you feel unwell; Papallacta offers free medical checks."],
+      ops:[
+        {name:"Termas de la Virgen", where:"At the foot of the Cabellera de la Virgen waterfall, Baños", links:[["Info page","https://www.banos.app/activities/termas-de-la-virgen"]]},
+        {name:"Termas de Papallacta", where:"Km 65 vía Quito – Baeza (Papallacta)", links:[["Website","https://www.termaspapallacta.com/balneario/"],["Phone","tel:+593992753079","+593 99 275 3079"]]}
+      ],
+      tags:"hot springs thermal baths termas de la virgen papallacta banos soak relax spa"
+    }
+  ];
+
+
+  var grid = document.getElementById("grid");
+  var q = document.getElementById("q");
+  var count = document.getElementById("count");
+  var empty = document.getElementById("empty");
+  var resetTop = document.getElementById("resetTop");
+  var state = {q:"", cat:"all", reg:"all"};
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function list(items){ return "<ul>" + items.map(function(i){ return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>"; }
+  function norm(s){ return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+
+  function opHtml(o){
+    return '<div class="op"><b>' + esc(o.name) + '</b><p class="where">' + esc(o.where) + '</p><div class="links">' +
+      o.links.map(function(l){
+        var ext = /^https?:/.test(l[1]) ? ' target="_blank" rel="noopener noreferrer"' : '';
+        var label = l[2] ? esc(l[0]) + ": " + esc(l[2]) : esc(l[0]);
+        return '<a class="' + (l[3] === "wa" ? "wa" : "") + '" href="' + esc(l[1]) + '"' + ext + '>' + label + '</a>';
+      }).join("") + '</div></div>';
+  }
+
+  A.forEach(function(a, i){
+    a.search = norm([a.title, a.summary, a.price, a.tags, a.cats.map(function(c){return CAT_LABEL[c];}).join(" "), a.regs.map(function(r){return REG_LABEL[r];}).join(" "),
+      a.ops.map(function(o){return o.name + " " + o.where;}).join(" "), a.how.join(" "), a.prices.join(" ")].join(" "));
+    var el = document.createElement("article");
+    el.className = "card";
+    el.id = "card-" + a.id;
+    el.dataset.id = a.id;
+    var primary = a.cats[0];
+    el.innerHTML =
+      '<div class="thumb t-' + primary + '"><span class="ico">' + ICONS[primary] + '</span><span class="num">' + String(i+1).padStart(2,"0") + '</span></div>' +
+      '<div class="body">' +
+        '<h3>' + esc(a.title) + '</h3>' +
+        '<div class="badges">' + a.cats.map(function(c){return '<span class="badge cat">' + CAT_LABEL[c] + '</span>';}).join("") +
+          a.regs.map(function(r){return '<span class="badge reg">' + REG_LABEL[r] + '</span>';}).join("") + '</div>' +
+        '<p class="sum">' + esc(a.summary) + '</p>' +
+        '<p class="price">' + esc(a.price) + '</p>' +
+        '<button class="more" type="button" aria-expanded="false" aria-controls="det-' + a.id + '">View details</button>' +
+      '</div>' +
+      '<div class="details" id="det-' + a.id + '">' +
+        '<div class="dgrid">' +
+          '<div class="dblock full"><h4>Summary</h4><p>' + esc(a.summary) + '</p></div>' +
+          '<div class="dblock"><h4>How to do it</h4>' + list(a.how) + '</div>' +
+          '<div class="dblock"><h4>Requirements, fitness &amp; age</h4>' + list(a.req) + '</div>' +
+          '<div class="dblock"><h4>Approximate prices (USD)</h4>' + list(a.prices) + '</div>' +
+          '<div class="dblock"><h4>Safety tips</h4>' + list(a.safety) + '</div>' +
+          '<div class="dblock full"><h4>Operators &amp; contacts</h4><div class="ops">' + a.ops.map(opHtml).join("") + '</div>' +
+          '<p class="note">Contacts and prices come from public operator or travel pages checked in December 2026. Confirm directly before booking.</p></div>' +
+        '</div>' +
+      '</div>';
+    grid.appendChild(el);
+  });
+
+  grid.addEventListener("click", function(e){
+    var btn = e.target.closest(".more");
+    if(!btn) return;
+    var card = btn.closest(".card");
+    var open = !card.classList.contains("open");
+    card.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "Hide details" : "View details";
+    if(open) card.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+  });
+
+  function apply(){
+    var terms = norm(state.q).split(/\s+/).filter(Boolean);
+    var shown = 0;
+    A.forEach(function(a){
+      var ok = (state.cat === "all" || a.cats.indexOf(state.cat) !== -1) &&
+               (state.reg === "all" || a.regs.indexOf(state.reg) !== -1) &&
+               terms.every(function(t){ return a.search.indexOf(t) !== -1; });
+      document.getElementById("card-" + a.id).hidden = !ok;
+      if(ok) shown++;
+    });
+    count.textContent = "Showing " + shown + " of " + A.length + " activities";
+    empty.classList.toggle("show", shown === 0);
+    var filtered = state.q !== "" || state.cat !== "all" || state.reg !== "all";
+    resetTop.hidden = !filtered;
+  }
+
+  function setPressed(selector, attr, value){
+    document.querySelectorAll(selector).forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset[attr] === value)); });
+  }
+  document.querySelectorAll(".pill.cat").forEach(function(b){
+    b.addEventListener("click", function(){ state.cat = b.dataset.cat; setPressed(".pill.cat", "cat", state.cat); apply(); });
+  });
+  document.querySelectorAll(".pill.region").forEach(function(b){
+    b.addEventListener("click", function(){ state.reg = b.dataset.reg; setPressed(".pill.region", "reg", state.reg); apply(); });
+  });
+  q.addEventListener("input", function(){ state.q = q.value.trim(); apply(); });
+
+  function reset(){
+    state = {q:"", cat:"all", reg:"all"};
+    q.value = "";
+    setPressed(".pill.cat", "cat", "all");
+    setPressed(".pill.region", "reg", "all");
+    apply();
+    q.focus();
+  }
+  resetTop.addEventListener("click", reset);
+  document.getElementById("resetEmpty").addEventListener("click", reset);
+
+  apply();
+})();
+</script>
+</body>
+</html>
